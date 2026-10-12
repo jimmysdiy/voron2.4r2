@@ -1,0 +1,53 @@
+#### crowsnest.conf
+#### This is the default config after installation.
+#### It is also used as the default config in MainsailOS.
+#### For details on how to configure this to your needs, see:
+#### https://github.com/mainsail-crew/crowsnest/blob/master/README.md
+
+
+#####################################################################
+####                                                            #####
+####      Information about ports and according URL's           #####
+####                                                            #####
+#####################################################################
+####                                                            #####
+####    Port 8080 equals /webcam/?action=[stream/snapshot]      #####
+####    Port 8081 equals /webcam2/?action=[stream/snapshot]     #####
+####    Port 8082 equals /webcam3/?action=[stream/snapshot]     #####
+####    Port 8083 equals /webcam4/?action=[stream/snapshot]     #####
+####                                                            #####
+####    Note: These ports are default for most Mainsail         #####
+####    installations. Using any other port would involve       #####
+####    changing the proxy configuration or using URLs          #####
+####    with the specific port like                             #####
+####    http://<ip>:<port>/?action=[stream/snapshot]            #####
+####                                                            #####
+#####################################################################
+
+
+[crowsnest]
+log_level: verbose                      # Valid Options are quiet/verbose/debug
+rollover_on_start: false                # Creates a backup and clears the log on every restart, if set to true
+no_proxy: false                         # If set to true, no reverse proxy is required. Only change this, if you know what you are doing.
+
+[cam 1]
+mode: ustreamer                         # https://docs.mainsail.xyz/crowsnest/faq/backends
+port: 8080                              # HTTP/MJPG stream/snapshot port
+path: /dev/v4l/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.2:1.0-video-index 
+#device: /dev/video0                     # See log for available devices
+resolution: 1920x1080   #1280x720                   # <width>x<height> format
+max_fps: 30                             # If hardware supports it, it will be forced, otherwise ignored/coerced.
+# Make sure MJPEG hardware encoding is used
+#v4l2ctl:
+#    -c mjpeg_software_fallback=0
+#    -c focus_auto=0
+#    -c exposure_auto=1
+#    -c exposure_absolute=200
+
+# Reduce CPU usage and keep latency low
+#custom_flags:
+#    --encoder hw
+#    --format MJPEG
+#    --slowdown 0
+#    --drop-same-frames 30
+#    --quality 80
