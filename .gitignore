@@ -3,8 +3,11 @@ secrets.conf
 *.swp
 *.tmp
 printer-[0-9]*_[0-9]*.cfg
-*.bak
+helixscreen-before-clock-fix.bak
+helixscreen-env-before-splash.bak
+helixscreen-settings.bak
+helixscreen-working-sleep.bak
 *.bkp
 *.csv
-*.zip
+helixscreen-wake-test.zip
 ShakeTune_results
