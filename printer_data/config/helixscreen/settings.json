@@ -23,15 +23,15 @@
     "drm_device": "",
     "gcode_3d_rate": {
       "board": "unknown/4c/100bm/800x480/32bpp",
-      "rate": 10653.96875,
+      "rate": 21277.787109375,
       "version": "1.1.4 (fc308b7)"
     },
     "gcode_render_mode": 0,
     "glass_probe": {
       "board": "drm/4c/100bm/800x480/32bpp",
-      "frame_ms": 8.992852,
+      "frame_ms": 9.481965,
       "passed": false,
-      "version": "1.1.4 (fc308b7)"
+      "version": "1.1.6 (0cae726)"
     },
     "gpu_3d_blocked": false,
     "gpu_blur_blocked": false,
@@ -58,7 +58,7 @@
       "e": 1.0,
       "f": 0.04607493802905083,
       "rotation": 0,
-      "valid": true
+      "valid": false
     },
     "debug_touches": false,
     "long_press_time": 1060,
@@ -79,6 +79,12 @@
   "log_path": "/tmp/helixscreen.log",
   "motion": {
     "jog_mode": 1
+  },
+  "plugin_self_heal": {
+    "relinked_for": "",
+    "restarted_for_bundled": "1.4.6",
+    "restarted_for_reported": "1.4.5",
+    "restarted_moonraker": "45e5de21-7c85-4302-ad42-0b31f17eefe9/33005@36169"
   },
   "print_start_history": {
     "entries": [
@@ -142,6 +148,66 @@
         "timestamp": 1797870077,
         "total": 251,
         "window": 1
+      },
+      {
+        "heating": 525,
+        "phases": {
+          "BED_MESH": 74,
+          "HOMING": 16,
+          "QGL": 216
+        },
+        "temp_bucket": 1,
+        "timestamp": 1797949288,
+        "total": 513,
+        "window": 1
+      },
+      {
+        "heating": 131,
+        "phases": {
+          "BED_MESH": 74,
+          "HOMING": 11,
+          "QGL": 131
+        },
+        "temp_bucket": 1,
+        "timestamp": 1797951528,
+        "total": 337,
+        "window": 1
+      },
+      {
+        "heating": 181,
+        "phases": {
+          "BED_MESH": 104,
+          "HOMING": 11,
+          "QGL": 174
+        },
+        "temp_bucket": 1,
+        "timestamp": 1797961965,
+        "total": 454,
+        "window": 1
+      },
+      {
+        "heating": 192,
+        "phases": {
+          "BED_MESH": 76,
+          "QGL": 131
+        },
+        "skipped": [],
+        "temp_bucket": 1,
+        "timestamp": 1797976593,
+        "total": 437,
+        "window": 1
+      },
+      {
+        "heating": 239,
+        "phases": {
+          "BED_MESH": 76,
+          "HOMING": 11,
+          "QGL": 221
+        },
+        "temp_bucket": 1,
+        "timestamp": 1798038690,
+        "total": 540,
+        "window": 1
       }
     ]
   },
@@ -151,8 +217,8 @@
         "toolhead_style": 5
       },
       "bed_occupancy": {
-        "last_occupied": "{\"filename\":\"Cube_PLA_4m48s.gcode\",\"job_id\":\"0001E8\",\"object_height\":0.24,\"start_time\":1797869826.4612563}",
-        "outlines": "{\"filename\":\"Cube_PLA_4m48s.gcode\",\"objects\":[[[125.0,125.0],[225.0,125.0],[225.0,225.0],[125.0,225.0],[125.0,125.0]]]}"
+        "last_occupied": "{\"filename\":\"ORNAMENTS_final_with_pet_ornament_final_versionnn_PLA_48m52s.gcode\",\"job_id\":\"0001EE\",\"object_height\":3.04,\"start_time\":1798038150.3174229}",
+        "outlines": "{\"filename\":\"ORNAMENTS_final_with_pet_ornament_final_versionnn_PLA_48m52s.gcode\",\"objects\":[[[123.3,39.8],[218.3,39.8],[218.3,150.8],[123.3,150.8]]]}"
       },
       "default_macros": {
         "cooldown": "SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0\nSET_HEATER_TEMPERATURE HEATER=heater_bed TARGET=0",
@@ -173,6 +239,7 @@
           "label": "Unload"
         }
       },
+      "enclosure_style": 0,
       "extra_sensors": {},
       "fans": {
         "chamber": "fan_generic nevermore_fan",
@@ -196,13 +263,14 @@
           "output_pin activity_led",
           "heater_bed",
           "extruder",
-          "AFC"
+          "AFC",
+          "controller_fan controller_fan"
         ],
         "last_snapshot": {
           "fans": [
             "fan",
             "heater_fan hotend_fan",
-            "heater_fan controller_fan",
+            "controller_fan controller_fan",
             "fan_generic exhaust_fan",
             "fan_generic nevermore_fan"
           ],
@@ -239,7 +307,7 @@
             "temperature_sensor can_mcu_temp",
             "temperature_sensor host"
           ],
-          "timestamp": "2026-12-21T19:05:50Z"
+          "timestamp": "2026-12-25T05:32:25Z"
         },
         "optional": []
       },
@@ -299,20 +367,20 @@
           "filter": {
             "interval_h": 200,
             "notified": false,
-            "used_h": 3.809722222222734
+            "used_h": 6.964166666667671
           },
           "nozzle": {
             "interval_h": 500,
             "notified": false,
-            "used_h": 3.809722222222734
+            "used_h": 6.964166666667671
           },
           "rails": {
             "interval_h": 300,
             "notified": false,
-            "used_h": 3.809722222222734
+            "used_h": 6.964166666667671
           }
         },
-        "total_h": 3.809722222222734
+        "total_h": 6.964166666667671
       },
       "moonraker_api_key": false,
       "moonraker_host": "127.0.0.1",
@@ -442,6 +510,11 @@
           ]
         }
       },
+      "power": {
+        "selected_devices": [
+          "Kasa"
+        ]
+      },
       "printer_name": "Voron2.4r2 (Fystec)",
       "temp_sensors": {
         "bed": "heater_bed",
@@ -463,10 +536,10 @@
   "thermal": {
     "rates": {
       "extruder": {
-        "heat_rate": 0.25706830620765686
+        "heat_rate": 0.24435587227344513
       },
       "heater_bed": {
-        "heat_rate": 4.6250104904174805
+        "heat_rate": 13.611159324645996
       }
     }
   },
